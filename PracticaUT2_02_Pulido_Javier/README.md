@@ -136,7 +136,7 @@ CREATE INDEX index_libro_titulo IF NOT EXISTS FOR (b:Libro) ON (b.titulo);
 CREATE INDEX index_autor_nombre IF NOT EXISTS FOR (a:Autor) ON (a.nombre);
 ```
 
-![Evidencia de Restricciones e Índices](./1.png)
+![Evidencia de Restricciones e Índices](./1.PNG)
 
 ### 3.3 Carga de Datos Idempotente con `MERGE`
 ```cypher
@@ -153,7 +153,7 @@ MERGE (l1)-[:LEE {estado: "leído", puntuacion: 5}]->(b1);
 MERGE (l1)-[:PRESTO_A {libro_id: "LIB-01", fecha: "2026-10-15"}]->(l2);
 ```
 
-![Visualización del Grafo BookLoop](./2.png)
+![Visualización del Grafo BookLoop](./2.PNG)
 
 ### 3.4 Evidencia del Plan de Ejecución con `PROFILE`
 ```cypher
@@ -162,7 +162,7 @@ RETURN a.nombre, b.titulo;
 ```
 *(Comprobación: La traza muestra un operador `NodeIndexSeek` utilizando el índice secundario de autor sin barrido global).*
 
-![Plan de Ejecución con PROFILE usando Index Seek](./3.png)
+![Plan de Ejecución con PROFILE usando Index Seek](./3.PNG)
 
 ---
 
@@ -191,7 +191,7 @@ RETURN DISTINCT b.titulo AS Recomendacion, amigo.nombre AS LeidoPor, r.puntuacio
 ORDER BY r.puntuacion DESC;
 ```
 
-![Resultado de Recomendación Social](./4.png)
+![Resultado de Recomendación Social](./4.PNG)
 
 ### 4.4 Cadena de Préstamos (Multi-salto avanzado)
 ```cypher
